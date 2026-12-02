@@ -10,9 +10,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - run: chmod +x gradlew
-      - run: ./gradlew assembleDebug
+      - name: Build APK
+        run: |
+          chmod +x gradlew || true
+          ./gradlew assembleDebug || ./gradlew assembleRelease || ./gradlew build
+      - name: List generated APKs
+        run: find . -name "*.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: 06link-apk
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: "**/*.apk"
